@@ -237,6 +237,16 @@ error_alloc:
 	return NULL;
 }
 
+void *
+io_user_timer_get_arg(const io_timer_t *timer)
+{
+	if (!timer)
+		return NULL;
+
+	const struct io_user_timer *user = io_user_timer_from_timer(timer);
+	return user->arg;
+}
+
 void
 io_user_timer_destroy(io_timer_t *timer)
 {

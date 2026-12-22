@@ -14,6 +14,9 @@ src += linux/poll.c
 src += linux/rtnl.h
 src += linux/timer.c
 endif # PLATFORM_LINUX
+if PLATFORM_DARWIN
+src += macos/timer.c
+endif # PLATFORM_DARWIN
 if PLATFORM_POSIX
 src += posix/fd.c
 src += posix/fd.h

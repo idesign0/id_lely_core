@@ -67,6 +67,16 @@ void io_user_timer_fini(io_timer_t *timer);
 io_timer_t *io_user_timer_create(io_ctx_t *ctx, ev_exec_t *exec,
 		io_user_timer_setnext_t *func, void *arg);
 
+/**
+ * Returns the user-specific value submitted to io_user_timer_create() or
+ * io_user_timer_init(), or NULL if <b>timer</b> is not a user-defined timer.
+ *
+ * A driver that advances the clock of a user-defined timer generally needs its
+ * own state back when the timer is destroyed, and the setnext argument is the
+ * only thing the timer keeps on its behalf.
+ */
+void *io_user_timer_get_arg(const io_timer_t *timer);
+
 /// Destroys a user-defined timer. @see io_user_timer_create()
 void io_user_timer_destroy(io_timer_t *timer);
 
