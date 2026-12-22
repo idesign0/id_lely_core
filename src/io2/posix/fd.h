@@ -23,7 +23,10 @@
 
 #include "io.h"
 
-#if _POSIX_C_SOURCE >= 200112L
+// The declarations below -- and the <sys/socket.h> they need for struct msghdr -- were hidden on
+// macOS for want of _POSIX_C_SOURCE, which left fd.c compiling against nothing and failing on
+// "unknown type name 'ssize_t'" and "declaration of 'struct msghdr' will not be visible".
+#if _POSIX_C_SOURCE >= 200112L || defined(__APPLE__)
 
 #include <sys/socket.h>
 
