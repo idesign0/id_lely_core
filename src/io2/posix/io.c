@@ -23,7 +23,7 @@
 
 #include "io.h"
 
-#if !LELY_NO_STDIO && defined(_POSIX_C_SOURCE)
+#if !LELY_NO_STDIO && (defined(_POSIX_C_SOURCE) || defined(__APPLE__))
 
 #include <lely/io2/sys/io.h>
 

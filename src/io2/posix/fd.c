@@ -21,7 +21,7 @@
 
 #include "fd.h"
 
-#if !LELY_NO_STDIO && _POSIX_C_SOURCE >= 200112L
+#if !LELY_NO_STDIO && (_POSIX_C_SOURCE >= 200112L || defined(__APPLE__))
 
 #include <assert.h>
 #include <errno.h>

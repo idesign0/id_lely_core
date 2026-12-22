@@ -23,7 +23,11 @@
 
 #include "io.h"
 
-#if !LELY_NO_STDIO && _POSIX_C_SOURCE >= 200112L
+// This implementation waits with select(), which macOS has in full; the guard only ever excluded it
+// there because Darwin does not advertise _POSIX_C_SOURCE. Without it io_poll_get_poll() and the rest
+// of the poll interface are missing from the library on macOS, and anything building an io::Poll
+// fails to link.
+#if !LELY_NO_STDIO && (_POSIX_C_SOURCE >= 200112L || defined(__APPLE__))
 
 #include <lely/io2/posix/poll.h>
 #include <lely/util/dllist.h>
