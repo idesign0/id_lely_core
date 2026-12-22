@@ -35,6 +35,9 @@
 #ifndef LELY_IO2_MACOS_CAN_HPP_
 #define LELY_IO2_MACOS_CAN_HPP_
 
+// for io::Poll -- without it the CanChannel constructors below resolve Poll to lely::ev::Poll, which
+// has no get_ctx()
+#include <lely/io2/posix/poll.hpp>
 #include <lely/io2/sys/clock.hpp>
 #include <lely/io2/sys/io.hpp>
 #include <lely/io2/vcan.hpp>
