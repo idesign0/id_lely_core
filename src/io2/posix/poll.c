@@ -107,7 +107,12 @@ struct io_poll {
 #endif
 };
 
-static inline io_poll_t *io_poll_from_svc(const struct io_svc *svc);
+// Unused in this file: its io_svc vtable is { NULL, NULL }, so unlike the Linux and Windows
+// implementations there is no notify_fork callback to convert a service back to a poll instance.
+// Kept for symmetry with those files rather than deleted, and marked so -Wunused-function does not
+// fail the build now that this file is compiled at all.
+__attribute__((__unused__)) static inline io_poll_t *io_poll_from_svc(
+		const struct io_svc *svc);
 static inline io_poll_t *io_poll_from_poll(const ev_poll_t *poll);
 
 static void io_poll_process(
