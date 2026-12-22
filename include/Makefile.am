@@ -211,6 +211,11 @@ if !NO_CXX
 inc += lely/io2/linux/can.hpp
 endif
 endif # PLATFORM_LINUX
+if PLATFORM_DARWIN
+if !NO_CXX
+inc += lely/io2/macos/can.hpp
+endif
+endif # PLATFORM_DARWIN
 if PLATFORM_POSIX
 inc += lely/io2/posix/poll.h
 if !NO_CXX

@@ -44,6 +44,7 @@ case "$host" in
 	# Darwin fell through this case entirely, so platform_posix stayed unset and the library
 	# treated macOS as a platform without POSIX time, threads or sys/types -- which is why its
 	# compatibility headers redefined struct timespec and the CLOCK_* identifiers over the SDK's.
+	platform_darwin=yes
 	platform_posix=yes
 	;;
 *-*-mingw*)
@@ -60,6 +61,7 @@ AS_CASE([$host],
 	[*darwin*], [AS_NEEDED_LDFLAGS=],
 	[AS_NEEDED_LDFLAGS=-Wl,--as-needed])
 AC_SUBST([AS_NEEDED_LDFLAGS])
+AM_CONDITIONAL([PLATFORM_DARWIN], [test "$platform_darwin" == "yes"])
 AM_CONDITIONAL([PLATFORM_LINUX], [test "$platform_linux" == "yes"])
 AM_CONDITIONAL([PLATFORM_POSIX], [test "$platform_posix" == "yes"])
 AM_CONDITIONAL([PLATFORM_WIN32], [test "$platform_win32" == "yes"])
