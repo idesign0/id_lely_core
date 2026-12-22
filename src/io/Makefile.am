@@ -35,7 +35,7 @@ liblely_io_la_LDFLAGS = -no-undefined -version-number 1:9:2
 if PLATFORM_WIN32
 liblely_io_la_LDFLAGS += -Wl,--output-def,liblely-io-1.def
 endif
-liblely_io_la_LDFLAGS += -Wl,--as-needed
+liblely_io_la_LDFLAGS += $(AS_NEEDED_LDFLAGS)
 liblely_io_la_LIBADD =
 liblely_io_la_LIBADD += $(top_builddir)/src/libc/liblely-libc.la
 liblely_io_la_LIBADD += $(top_builddir)/src/util/liblely-util.la

@@ -67,7 +67,7 @@ liblely_util_la_LDFLAGS = -no-undefined -version-number $(VERSION_MAJOR):$(VERSI
 if PLATFORM_WIN32
 liblely_util_la_LDFLAGS += -Wl,--output-def,liblely-util-$(VERSION_MAJOR).def
 endif
-liblely_util_la_LDFLAGS += -Wl,--as-needed
+liblely_util_la_LDFLAGS += $(AS_NEEDED_LDFLAGS)
 liblely_util_la_LIBADD =
 liblely_util_la_LIBADD += $(top_builddir)/src/libc/liblely-libc.la
 if !ECSS_COMPLIANCE

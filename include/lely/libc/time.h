@@ -27,6 +27,13 @@
 #include <time.h>
 
 #ifndef LELY_HAVE_ITIMERSPEC
+// macOS provides struct timespec, struct itimerspec and the CLOCK_* identifiers, but advertises
+// neither _POSIX_C_SOURCE nor _POSIX_TIMERS by default, so without __APPLE__ here this header
+// redefines what the SDK already declares: "typedef redefinition with different types" from
+// <sys/_types/_timespec.h> and "macro redefined" for CLOCK_MONOTONIC and friends.
+// Note the asymmetry on macOS: it declares struct timespec and the CLOCK_* identifiers, but has no
+// POSIX timers at all -- no struct itimerspec, no timer_t, no timer_create -- so this one still has
+// to come from the definition below.
 #if defined(_POSIX_C_SOURCE) || defined(_POSIX_TIMERS) \
 		|| defined(_TIMESPEC_DEFINED)
 #define LELY_HAVE_ITIMERSPEC 1
@@ -36,7 +43,8 @@
 #ifndef LELY_HAVE_TIMESPEC
 #if __STDC_VERSION__ >= 201112L || _MSC_VER >= 1900 \
 		|| _POSIX_C_SOURCE >= 199309L || defined(__CYGWIN__) \
-		|| defined(_TIMESPEC_DEFINED) || defined(__timespec_defined)
+		|| defined(_TIMESPEC_DEFINED) || defined(__timespec_defined) \
+		|| defined(__APPLE__)
 #define LELY_HAVE_TIMESPEC 1
 #endif
 #endif
@@ -49,7 +57,7 @@
 #endif
 
 #if !defined(_POSIX_C_SOURCE) && !defined(_POSIX_TIMERS) \
-		&& !defined(__MINGW32__)
+		&& !defined(__MINGW32__) && !defined(__APPLE__)
 
 #ifndef CLOCK_REALTIME
 /// The identifier of the system-wide clock measuring real time.
@@ -80,7 +88,14 @@
 #define TIMER_ABSTIME 1
 #endif
 
-#endif // !_POSIX_C_SOURCE && !_POSIX_TIMERS && !__MINGW32__
+#endif // !_POSIX_C_SOURCE && !_POSIX_TIMERS && !__MINGW32__ && !__APPLE__
+
+#if defined(__APPLE__) && !defined(TIMER_ABSTIME)
+// The block above is skipped on macOS because the SDK declares the CLOCK_* identifiers itself, but
+// TIMER_ABSTIME belongs to the POSIX timer API, which Darwin does not have -- and lely's own timer
+// and timer-queue implementations use the flag regardless of who provides the clocks.
+#define TIMER_ABSTIME 1
+#endif
 
 #if !LELY_HAVE_TIMESPEC
 

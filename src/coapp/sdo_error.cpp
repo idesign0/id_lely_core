@@ -104,7 +104,17 @@ SdoErrcCategory::default_error_condition(int ev) const noexcept {
       // case SdoErrc::NO_OD:
 #if !defined(__MINGW32__) || defined(ENODATA)
     case SdoErrc::NO_VAL:
+      // libc++ marks no_message_available deprecated (ENODATA itself is deprecated in POSIX 2024),
+      // but the mapping is part of this library's public behaviour, so it is kept and the warning
+      // silenced at the one site rather than changing which error a caller sees.
+#if defined(_LIBCPP_VERSION)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#endif
       return ::std::errc::no_message_available;
+#if defined(_LIBCPP_VERSION)
+#pragma clang diagnostic pop
+#endif
 #endif
     default:
       return ::std::error_condition(ev, *this);

@@ -86,7 +86,7 @@ liblely_io2_la_LDFLAGS = -no-undefined -version-number $(VERSION_MAJOR):$(VERSIO
 if PLATFORM_WIN32
 liblely_io2_la_LDFLAGS += -Wl,--output-def,liblely-io2-$(VERSION_MAJOR).def
 endif
-liblely_io2_la_LDFLAGS += -Wl,--as-needed
+liblely_io2_la_LDFLAGS += $(AS_NEEDED_LDFLAGS)
 liblely_io2_la_LIBADD =
 liblely_io2_la_LIBADD += $(top_builddir)/src/libc/liblely-libc.la
 liblely_io2_la_LIBADD += $(top_builddir)/src/util/liblely-util.la

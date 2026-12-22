@@ -25,7 +25,7 @@
 #include <lely/features.h>
 
 #ifndef LELY_HAVE_UNISTD_H
-#if defined(_POSIX_C_SOURCE) || defined(__MINGW32__) || defined(__NEWLIB__)
+#if defined(_POSIX_C_SOURCE) || defined(__MINGW32__) || defined(__NEWLIB__) || defined(__APPLE__)
 #define LELY_HAVE_UNISTD_H 1
 #endif
 #endif

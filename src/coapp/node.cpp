@@ -835,7 +835,12 @@ Node::Impl_::OnSyncErr(co_sync_t*, uint16_t eec, uint8_t er) noexcept {
 void
 Node::Impl_::OnTimeInd(co_time_t*, const timespec* tp) noexcept {
   assert(tp);
-  ::std::chrono::system_clock::time_point abs_time(util::from_timespec(*tp));
+  // from_timespec() yields nanoseconds, and system_clock::duration is nanoseconds in libstdc++ but
+  // microseconds in libc++, where the narrowing conversion is not implicit. Casting to the clock's
+  // own duration is correct on both.
+  ::std::chrono::system_clock::time_point abs_time(
+      ::std::chrono::duration_cast< ::std::chrono::system_clock::duration>(
+          util::from_timespec(*tp)));
   self->OnTime(abs_time);
 
   if (on_time) {

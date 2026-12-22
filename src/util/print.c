@@ -262,7 +262,10 @@ size_t
 print_base64(char **pbegin, char *end, const void *ptr, size_t n)
 {
 	// clang-format off
-	static const char tab[64] =
+	// The table is exactly 64 characters, which leaves no room for the terminating NUL in a
+	// char[64]; clang 21 makes that an error rather than a warning. Letting the size be deduced
+	// keeps every index 0..63 where it was and simply allows for the NUL.
+	static const char tab[] =
 			"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef"
 			"ghijklmnopqrstuvwxyz0123456789+/";
 	// clang-format on

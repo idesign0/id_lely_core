@@ -232,7 +232,10 @@ ReportStatus(DWORD dwCurrentState)
 	return SetServiceStatus(hServiceStatus, &ServiceStatus) ? 0 : -1;
 }
 
-#elif _POSIX_C_SOURCE >= 200112L
+// macOS provides everything this branch needs -- fork, setsid, sigaction, the lot -- but does not
+// define _POSIX_C_SOURCE by default, so without __APPLE__ here the whole POSIX implementation is
+// skipped and the library links with daemon_signal and daemon_status undefined.
+#elif _POSIX_C_SOURCE >= 200112L || defined(__APPLE__)
 
 #include <fcntl.h>
 #include <poll.h>

@@ -42,7 +42,7 @@ liblelyco_val_override_src += override/lelyco-val.cpp
 lib_LTLIBRARIES = liblelyco_val_override.la
 
 liblelyco_val_override_la_LDFLAGS =
-liblelyco_val_override_la_LDFLAGS += -Wl,--as-needed
+liblelyco_val_override_la_LDFLAGS += $(AS_NEEDED_LDFLAGS)
 liblelyco_val_override_la_LIBADD =
 liblelyco_val_override_la_LIBADD += -ldl
 

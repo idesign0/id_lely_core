@@ -39,7 +39,10 @@
 #include <lely/libc/time.h>
 
 #ifndef LELY_HAVE_PTHREAD_H
-#if _POSIX_THREADS >= 200112L || defined(__MINGW32__)
+// _POSIX_THREADS only becomes visible on macOS once <unistd.h> has been included, and this header
+// does not include it, so the test below reads an undefined macro as 0 and the file stops with
+// "This file requires POSIX Threads or Windows". macOS has had pthreads throughout.
+#if _POSIX_THREADS >= 200112L || defined(__MINGW32__) || defined(__APPLE__)
 #define LELY_HAVE_PTHREAD_H 1
 #endif
 #endif
@@ -53,8 +56,9 @@
 #endif
 
 #ifndef thread_local
-#if __cplusplus >= 201103L
-// thread_local is a keyword in C++11 and later.
+#if __cplusplus >= 201103L || __STDC_VERSION__ >= 202311L
+// thread_local is a keyword in C++11 and later, and in C23; defining it as a macro there is an
+// error in itself (-Wkeyword-macro), which clang 21 reports because it defaults to C23.
 #else
 #define thread_local _Thread_local
 #endif

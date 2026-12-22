@@ -262,7 +262,18 @@ error_strdup_filename:
 	}
 
 	// cppcheck-suppress tmpnamCalled
+#if defined(__APPLE__)
+	// tmpnam() is marked deprecated on macOS (it is racy by design) but works as specified. The
+	// fix upstream would be to create the file with mkstemp and keep the descriptor; that changes
+	// how this buffer is opened, so the port leaves the behaviour alone and silences the attribute
+	// at this one call.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#endif
 	buf->stream = fopen(tmpnam(buf->tmpname), "w+b");
+#if defined(__APPLE__)
+#pragma clang diagnostic pop
+#endif
 	if (!buf->stream) {
 		errc = errno2c(errno);
 		goto error_fopen;

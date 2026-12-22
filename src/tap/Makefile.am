@@ -15,7 +15,7 @@ liblely_tap_la_LDFLAGS = -no-undefined -version-number $(VERSION_MAJOR):$(VERSIO
 if PLATFORM_WIN32
 liblely_tap_la_LDFLAGS += -Wl,--output-def,liblely-tap-$(VERSION_MAJOR).def
 endif
-liblely_tap_la_LDFLAGS += -Wl,--as-needed
+liblely_tap_la_LDFLAGS += $(AS_NEEDED_LDFLAGS)
 liblely_tap_la_LIBADD =
 liblely_tap_la_LIBADD += $(top_builddir)/src/libc/liblely-libc.la
 if CODE_COVERAGE_ENABLED

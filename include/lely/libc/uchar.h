@@ -25,7 +25,14 @@
 #include <lely/features.h>
 
 #ifndef LELY_HAVE_UCHAR_H
-#if (__STDC_VERSION__ >= 201112L || __cplusplus >= 201103L) \
+// The C and C++ standard versions do not tell you whether <uchar.h> exists: macOS claims C11 and
+// C++11 but has never shipped that header, so the version test alone sends this file to an include
+// that is not there. Ask the preprocessor where it can.
+#if defined(__has_include)
+#if __has_include(<uchar.h>) && !defined(__NEWLIB__)
+#define LELY_HAVE_UCHAR_H 1
+#endif
+#elif (__STDC_VERSION__ >= 201112L || __cplusplus >= 201103L) \
 		&& !defined(__NEWLIB__)
 #define LELY_HAVE_UCHAR_H 1
 #endif

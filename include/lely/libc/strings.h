@@ -25,7 +25,7 @@
 #include <lely/features.h>
 
 #ifndef LELY_HAVE_STRINGS_H
-#if (_POSIX_C_SOURCE >= 200112L || defined(__NEWLIB__))
+#if (_POSIX_C_SOURCE >= 200112L || defined(__NEWLIB__)) || defined(__APPLE__)
 #define LELY_HAVE_STRINGS_H 1
 #endif
 #endif

@@ -28,7 +28,7 @@ liblely_can_la_LDFLAGS = -no-undefined -version-number 1:9:2
 if PLATFORM_WIN32
 liblely_can_la_LDFLAGS += -Wl,--output-def,liblely-can-1.def
 endif
-liblely_can_la_LDFLAGS += -Wl,--as-needed
+liblely_can_la_LDFLAGS += $(AS_NEEDED_LDFLAGS)
 liblely_can_la_LIBADD =
 liblely_can_la_LIBADD += $(top_builddir)/src/libc/liblely-libc.la
 liblely_can_la_LIBADD += $(top_builddir)/src/util/liblely-util.la
