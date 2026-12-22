@@ -99,14 +99,14 @@ struct spscring {
 		{ \
 			{ (size), 0, 0, 0 }, \
 			{ 0 }, \
-			(0), \
+			ATOMIC_VAR_INIT(0), \
 			{ 0 }, \
-			{ (0), NULL, NULL }, \
+			{ ATOMIC_VAR_INIT(0), NULL, NULL }, \
 			{ 0 }, \
 		}, \
 		{ \
-			{ (size), 0, 0, 0 }, { 0 }, (0), { 0 }, \
-					{ (0), NULL, NULL }, \
+			{ (size), 0, 0, 0 }, { 0 }, ATOMIC_VAR_INIT(0), { 0 }, \
+					{ ATOMIC_VAR_INIT(0), NULL, NULL }, \
 					{ 0 }, \
 		} \
 	}
