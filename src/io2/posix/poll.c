@@ -223,9 +223,22 @@ io_poll_fini(io_poll_t *poll)
 	sigemptyset(&set);
 	sigaddset(&set, poll->signo);
 	int errsv = errno;
+#if defined(__APPLE__)
+	// Darwin has no sigtimedwait(). The signal is blocked here, so the same drain is expressed with
+	// sigpending() to see whether an instance is queued and sigwait() to take it: sigwait() would
+	// block on an empty queue, which is exactly what the zero timeout avoided.
+	for (;;) {
+		sigset_t pending;
+		if (sigpending(&pending) != 0) break;
+		if (!sigismember(&pending, poll->signo)) break;
+		int signo = 0;
+		if (sigwait(&set, &signo) != 0) break;
+	}
+#else
 	while (sigtimedwait(&set, &(siginfo_t){ 0 }, &(struct timespec){ 0, 0 })
 			== poll->signo)
 		;
+#endif
 	errno = errsv;
 	// Unblock the wake up signal and restore the original signal handler.
 #if LELY_NO_THREADS
