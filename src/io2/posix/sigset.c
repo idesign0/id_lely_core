@@ -23,7 +23,12 @@
 
 #include "io.h"
 
-#if !LELY_NO_STDIO && _POSIX_C_SOURCE >= 200112L
+// Left out of macOS builds on purpose. This implementation waits for signals with sigtimedwait(),
+// which Darwin does not provide -- it is declared nowhere in the SDK -- so the file cannot work
+// there as written. The macOS equivalent is a kqueue with EVFILT_SIGNAL, which would give the same
+// io_sigset_* interface over an fd the select()-based poll can already wait on; until that exists,
+// io::SignalSet is simply absent on macOS and anything constructing one will not link.
+#if !LELY_NO_STDIO && _POSIX_C_SOURCE >= 200112L && !defined(__APPLE__)
 
 #include "../sigset.h"
 #include "fd.h"
