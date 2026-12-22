@@ -23,7 +23,11 @@
 
 #include "io.h"
 
-#if LELY_NO_STDIO || (!_WIN32 && !defined(_POSIX_C_SOURCE))
+// This file supplies io_init()/io_fini() for platforms that have no implementation of their own.
+// macOS has one now -- posix/io.c -- and before __APPLE__ was added here both were compiled, which
+// the linker reported as "duplicate symbol '_io_fini'".
+#if LELY_NO_STDIO \
+		|| (!_WIN32 && !defined(_POSIX_C_SOURCE) && !defined(__APPLE__))
 
 #include <lely/io2/sys/io.h>
 
